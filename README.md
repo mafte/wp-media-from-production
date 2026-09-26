@@ -1,11 +1,10 @@
 # BE Media from Production
 
-Contributors: billerickson,magicroundabout  
 Requires at least: 6.2
-Tested up to: 6.8  
-Stable tag: 1.12.0  
-License: GPLv2 or later  
-License URI: http://www.gnu.org/licenses/gpl-2.0.html  
+Tested up to: 6.8
+Stable tag: 1.12.1
+License: GPLv2 or later
+License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
 Uses local media when available, and uses the production server for the rest.
 
@@ -23,30 +22,23 @@ In all cases, if a local file exists, it will be used in preference to the remot
 Once the plugin is installed, add the following constant to wp-config.php with your production URL.
 
 ```
-define( 'BE_MEDIA_FROM_PRODUCTION_URL', 'https://www.billerickson.net' );
+define( 'BE_MEDIA_FROM_PRODUCTION_URL', 'https://production.example.com' );
 ```
 
 Alternatively, you can use the filter in your theme's functions.php file, a core functionality plugin, or a mu-plugin:
 
 ```
 add_filter( 'be_media_from_production_url', function() {
-	return 'https://www.billerickson.net';
+	return 'https://production.example.com';
 });
 ```
 
 
-## Installation via WP-CLI and constants
-
-```
-wp plugin install https://github.com/billerickson/be-media-from-production/releases/latest/download/be-media-from-production.zip --force --activate
-wp config set BE_MEDIA_FROM_PRODUCTION_URL https://www.billerickson.net --type=constant
-```
-
 ## Using with WP Migrate
 
-[WP Migrate](https://deliciousbrains.com/wp-migrate-db-pro/) is my preferred tool for pushing/pulling databases between environments. The media files functionality allows you to transfer media between environments along with the database.
+[WP Migrate](https://deliciousbrains.com/wp-migrate-db-pro/) can push and pull databases between environments and transfer media files along with the database.
 
-When redesigning a website, I keep all the media on my development server and push up new media uploads along with the database.
+When redesigning a website, keep the media on the development server and push new media uploads along with the database.
 
 Set up a "push" profile to push your local database to the development server. Make sure "Media Files" is checked and select "Compare, then upload".
 

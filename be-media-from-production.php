@@ -1,12 +1,10 @@
 <?php
 /**
  * Plugin Name: BE Media from Production
- * Plugin URI:  http://www.github.com/billerickson/be-media-from-production
  * Description: Uses local media when it's available, and uses the production server for rest.
  * Requires at least: 6.2
- * Author:      Bill Erickson
- * Author URI:  http://www.billerickson.net
- * Version:     1.12.0
+ * Author:      Manuel Castillo
+ * Version:     1.12.1
  * Text Domain: be-media-from-production
  * Domain Path: languages
  *
@@ -88,9 +86,6 @@ class BE_Media_From_Production {
 		add_filter( 'the_content',                        array( $this, 'image_content'          )        );
 		add_filter( 'wp_get_attachment_url',              array( $this, 'update_image_url'       )        );
 		add_filter( 'get_avatar',                         array( $this, 'image_content'          )        );
-
-		// Plugin updates
-		add_action( 'init', array( $this, 'updates' ) );
 
 	}
 
@@ -419,25 +414,6 @@ class BE_Media_From_Production {
 		}
 
 		return apply_filters( 'be_media_from_production_url', $production_url );
-	}
-
-	/**
-	 * Plugin updates via GitHub
-	 */
-	public function updates() {
-		require dirname( __FILE__ ) . '/updater/plugin-update-checker.php';
-
-		$myUpdateChecker = YahnisElsts\PluginUpdateChecker\v5\PucFactory::buildUpdateChecker(
-			'https://github.com/billerickson/be-media-from-production',
-			__FILE__,
-			'be-media-from-production',
-			12,
-			'',
-			__FILE__
-		);
-
-		//Set the branch that contains the stable release.
-		$myUpdateChecker->setBranch('master');
 	}
 
 }
