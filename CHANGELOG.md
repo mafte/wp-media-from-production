@@ -1,6 +1,10 @@
 # Change Log
 All notable changes to this project will be documented in this file, formatted via [this recommendation](http://keepachangelog.com/).
 
+## [1.12.2] - 2026-12-16
+- Support protocol-relative and root-relative media URLs, including srcset.
+- Process content after shortcode expansion so slider images can use production media.
+
 ## [1.12.1] - 2026-09-25
 - Remove automatic updates from the original repository and use generic production URL examples.
 

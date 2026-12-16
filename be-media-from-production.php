@@ -4,7 +4,7 @@
  * Description: Uses local media when it's available, and uses the production server for rest.
  * Requires at least: 6.2
  * Author:      Manuel Castillo
- * Version:     1.12.1
+ * Version:     1.12.2
  * Text Domain: be-media-from-production
  * Domain Path: languages
  *
@@ -83,7 +83,7 @@ class BE_Media_From_Production {
 		add_filter( 'wp_get_attachment_image_attributes', array( $this, 'image_attr'             ), 99    );
 		add_filter( 'wp_prepare_attachment_for_js',       array( $this, 'image_js'               ), 10, 3 );
 		add_filter( 'wp_content_img_tag',       	      array( $this, 'image_tag'              ), 10, 3 );
-		add_filter( 'the_content',                        array( $this, 'image_content'          )        );
+		add_filter( 'the_content',                        array( $this, 'image_content'          ), 20    );
 		add_filter( 'wp_get_attachment_url',              array( $this, 'update_image_url'       )        );
 		add_filter( 'get_avatar',                         array( $this, 'image_content'          )        );
 
@@ -226,7 +226,7 @@ class BE_Media_From_Production {
 	 */
 	function update_srcset( $srcset, $base_url ) {
 		return preg_replace_callback(
-			'~https?://[^\s]+~i',
+			'~(?<![^\s,])(?:https?://|//|/)[^\s]+~i',
 			function( $match ) use ( $base_url ) {
 				$url = $match[0];
 				$separator = '';
@@ -290,8 +290,19 @@ class BE_Media_From_Production {
 	 * @return string|false
 	 */
 	function url_path_relative_to_base( $url, $base_url ) {
-		$url_parts = wp_parse_url( $url );
 		$base_parts = wp_parse_url( $base_url );
+
+		// Resolve origin-relative and protocol-relative URLs before comparing origins.
+		if ( is_string( $url ) && is_array( $base_parts ) && ! empty( $base_parts['scheme'] ) && ! empty( $base_parts['host'] ) ) {
+			if ( 0 === strpos( $url, '//' ) ) {
+				$url = $base_parts['scheme'] . ':' . $url;
+			} elseif ( 0 === strpos( $url, '/' ) ) {
+				$url = $base_parts['scheme'] . '://' . $base_parts['host']
+					. ( isset( $base_parts['port'] ) ? ':' . $base_parts['port'] : '' ) . $url;
+			}
+		}
+
+		$url_parts = wp_parse_url( $url );
 
 		if ( ! is_array( $url_parts ) || ! is_array( $base_parts ) || empty( $url_parts['host'] ) || empty( $base_parts['host'] ) ) {
 			return false;

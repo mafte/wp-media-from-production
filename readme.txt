@@ -2,7 +2,7 @@
 Tags: image, images, media, staging, local, development
 Requires at least: 6.2
 Tested up to: 6.8
-Stable tag: 1.12.1
+Stable tag: 1.12.2
 
 For developers - Uses local media when available, and uses the production server for the rest.
 
